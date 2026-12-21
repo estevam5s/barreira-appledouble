@@ -2,33 +2,104 @@
   "name": "barreira-appledouble",
   "displayName": "Barreira ._ (sem arquivos AppleDouble)",
   "description": "Impede que arquivos ._ (AppleDouble do macOS) fiquem na pasta do projeto, em disco interno ou externo (exFAT, FAT32, rede). Apaga na hora os que o sistema cria ao salvar, esconde do Explorer e da busca e evita que o terminal os gere.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "EstevamSouza",
   "license": "MIT",
   "icon": "images/icon.png",
-  "engines": { "vscode": "^1.80.0" },
-  "categories": ["Other"],
-  "keywords": ["appledouble", "._", "exfat", "macos", "dot_clean", "pendrive", "hd externo"],
-  "activationEvents": ["onStartupFinished"],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "appledouble",
+    "._",
+    "exfat",
+    "macos",
+    "dot_clean",
+    "pendrive",
+    "hd externo",
+    "fat32",
+    "external drive",
+    "dot underscore"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./src/extension.js",
   "contributes": {
     "commands": [
-      { "command": "barreiraAppleDouble.limparAgora", "title": "Barreira ._: limpar a pasta agora" },
-      { "command": "barreiraAppleDouble.mostrarRegistro", "title": "Barreira ._: mostrar o registro" },
-      { "command": "barreiraAppleDouble.alternar", "title": "Barreira ._: ligar ou desligar" }
+      {
+        "command": "barreiraAppleDouble.limparAgora",
+        "title": "Barreira ._: limpar a pasta agora"
+      },
+      {
+        "command": "barreiraAppleDouble.mostrarRegistro",
+        "title": "Barreira ._: mostrar o registro"
+      },
+      {
+        "command": "barreiraAppleDouble.alternar",
+        "title": "Barreira ._: ligar ou desligar"
+      }
     ],
     "configuration": {
       "title": "Barreira ._",
       "properties": {
-        "barreiraAppleDouble.ativo": { "type": "boolean", "default": true, "description": "Liga a barreira." },
-        "barreiraAppleDouble.somenteDiscosExternos": { "type": "boolean", "default": false, "description": "Só age em pastas dentro de /Volumes (discos externos e de rede). Desligado: age em qualquer pasta aberta." },
-        "barreiraAppleDouble.apagarSomenteAppleDouble": { "type": "boolean", "default": true, "description": "Só apaga arquivos ._ que começam com a assinatura AppleDouble (00 05 16 07). Protege um arquivo seu que por acaso comece com ._" },
-        "barreiraAppleDouble.esconderNoExplorer": { "type": "boolean", "default": true, "description": "Acrescenta **/._* em files.exclude, search.exclude e files.watcherExclude da pasta." },
-        "barreiraAppleDouble.terminalSemAppleDouble": { "type": "boolean", "default": true, "description": "No macOS, define COPYFILE_DISABLE=1 nos terminais do VS Code (cp, tar e zip deixam de criar ._)." },
-        "barreiraAppleDouble.limparAoAbrir": { "type": "boolean", "default": true, "description": "Varre a pasta ao abrir o VS Code e apaga os ._ que já existem." },
-        "barreiraAppleDouble.ignorar": { "type": "array", "items": { "type": "string" }, "default": ["**/node_modules/**", "**/.git/objects/**"], "description": "Pastas que a varredura inicial não percorre (o vigia continua apagando nelas)." }
+        "barreiraAppleDouble.ativo": {
+          "type": "boolean",
+          "default": true,
+          "description": "Liga a barreira."
+        },
+        "barreiraAppleDouble.somenteDiscosExternos": {
+          "type": "boolean",
+          "default": false,
+          "description": "Só age em pastas dentro de /Volumes (discos externos e de rede). Desligado: age em qualquer pasta aberta."
+        },
+        "barreiraAppleDouble.apagarSomenteAppleDouble": {
+          "type": "boolean",
+          "default": true,
+          "description": "Só apaga arquivos ._ que começam com a assinatura AppleDouble (00 05 16 07). Protege um arquivo seu que por acaso comece com ._"
+        },
+        "barreiraAppleDouble.esconderNoExplorer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Acrescenta **/._* em files.exclude, search.exclude e files.watcherExclude da pasta."
+        },
+        "barreiraAppleDouble.terminalSemAppleDouble": {
+          "type": "boolean",
+          "default": true,
+          "description": "No macOS, define COPYFILE_DISABLE=1 nos terminais do VS Code (cp, tar e zip deixam de criar ._)."
+        },
+        "barreiraAppleDouble.limparAoAbrir": {
+          "type": "boolean",
+          "default": true,
+          "description": "Varre a pasta ao abrir o VS Code e apaga os ._ que já existem."
+        },
+        "barreiraAppleDouble.ignorar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/.git/objects/**"
+          ],
+          "description": "Pastas que a varredura inicial não percorre (o vigia continua apagando nelas)."
+        }
       }
     }
   },
-  "repository": { "type": "git", "url": "https://github.com/estevam5s/barreira-appledouble" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/estevam5s/barreira-appledouble.git"
+  },
+  "bugs": {
+    "url": "https://github.com/estevam5s/barreira-appledouble/issues"
+  },
+  "homepage": "https://github.com/estevam5s/barreira-appledouble#readme",
+  "scripts": {
+    "verificar": "node scripts/verificar.mjs",
+    "empacotar": "npx --yes @vscode/vsce@3 package"
+  }
 }
